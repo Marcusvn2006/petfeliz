@@ -1,0 +1,80 @@
+{% extends 'layouts/base_menu.html' %}
+
+{% block titulo %} Listar Perfis {% endblock %}
+
+{% block conteudo %}
+<div class="container my-5 main-container">
+
+<div class="d-flex justify-content-between align-items-center my-3">
+    <h3 class="fw-bold text-dark m-0"><i class="bi bi-person-badge text-pet me-2"></i>Perfis Cadastrados</h3>
+    <a href="{{ url_for('inserir_perfil') }}" class="btn btn-save"><i class="bi bi-plus-lg me-1"></i> Cadastrar Perfil</a>
+
+</div>
+
+<div class="card-form p-0 overflow-hidden">
+<div class="table-responsive">
+<table class="table table-hover align-middle mb-0">
+    <thead class="table-light">
+        <tr>
+            <th>Código</th>
+            <th>Nome</th>
+            <th>Descrição</th>
+            <th>Cadastro</th>
+            <th>Ações</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for perfil in perfis %}
+        <tr>
+            <td>{{ perfil.id_perfil }}</td>
+            <td>{{ perfil.nome }}</td>
+            <td>{{ perfil.descricao }}</td>
+            <td>{{ perfil.criado_em.strftime('%d/%m/%Y %H:%M') }}</td>
+            <td>
+                <a href="{{ url_for('editar_perfil', id_perfil=perfil.id_perfil) }}" class="btn btn-sm btn-warning"> 
+                    <i class="bi bi-pencil-square"></i> </a>
+
+                <button type="button" class="btn btn-sm btn-danger"> <i class="bi bi-trash"></i> </button>
+            </td>
+        </tr>
+
+        {% else %}
+        <tr>
+            <td colspan="5" class="text-center">🐾 Nenhum perfil cadastrado ainda!</td>
+        </tr>
+
+
+        {% endfor %}
+    </tbody>
+
+</table>
+<div class="modal fade" id="modalExcluir" tabindex="-1" aria-labelledby="tituloModalExcluir" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 class="modal-title h5" id="tituloModalExcluir">Excluir perfil</h2>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+      </div>
+      <form id="formExcluir" action="" method="post">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <div class="modal-body">
+          <p class="mb-0">Excluir o perfil <strong id="nomeExcluir"></strong>? Esta ação não pode ser desfeita.</p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancelar</button>
+          <button type="submit" class="btn btn-danger">Excluir</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+</div>
+</div>
+</div>
+
+
+
+
+
+{% endblock %}

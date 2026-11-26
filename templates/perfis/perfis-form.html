@@ -1,0 +1,40 @@
+{% extends  'layouts/base_menu.html' %}
+
+{% block titulo %} Perfil {% endblock %}
+
+{% block conteudo %}
+
+<div class="container my-5 main-container d-flex justify-content-center">
+<div class="card-form w-100" style="max-width: 600px;">
+  <div class="section-title">
+    <i class="bi bi-person-badge me-2 text-pet"></i>{{ 'Editar Perfil' if acao == 'editar' else 'Cadastro de Perfil' }}
+  </div>
+  <div>
+
+    {% if acao == 'editar' %}
+        {% set destino = url_for('editar_perfil', id_perfil=id_perfil) %}
+    {% else %}
+        {% set destino = url_for('inserir_perfil') %}
+    {% endif %}
+
+    <form action="{{ destino }}" method="post">
+      <input type="hidden" name="csrf_token" value="{{csrf_token()}}">
+
+      <label for="nome" class="form-label">Nome do Perfil</label>
+      <input value="{{nome}}" minlength="3" required type="text" name="nome" id="nome" class="form-control mb-3">
+
+      <label for="descricao" class="form-label">Descrição</label>
+      <textarea name="descricao" id="descricao" class="form-control mb-3">{{descricao}}</textarea>
+    
+      <div class="d-flex justify-content-between">
+        <a href="{{url_for('listar_perfis')}}" class="btn btn-clear">Voltar</a>
+
+        <button type="submit" class="btn btn-save">Salvar</button>
+
+    </div>
+    </form>
+  </div>
+</div>
+</div>
+
+{% endblock %}

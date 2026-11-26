@@ -1,0 +1,107 @@
+{% extends 'layouts/base_menu.html'%}
+
+{% block titulo %}
+Listar Tutores
+{% endblock %}
+
+
+{% block conteudo %}
+    <!------------------------------------>
+    <!--      INFORMAÇÕES SUPERIOR      -->
+    <!------------------------------------>
+
+    <div class="container my-5 main-container">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h3 class="fw-bold text-dark m-0"><i class="bi bi-person-hearts text-pet me-2"></i>Tutores Cadastrados</h3>
+            <a href="{{ url_for('inserir_usuarios') }}" class="btn btn-save">
+                <i class="bi bi-plus-lg me-1"></i> Novo Tutor
+            </a>
+        </div>
+
+
+
+    <!------------------------------------>
+    <!--      CABEÇALHO DA TABELA       -->
+    <!------------------------------------>
+
+        <div class="card-form p-0 overflow-hidden">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th class="ps-4">ID</th>
+                            <th>Nome</th>
+                            <th>Email</th>
+                            <th>Celular</th>
+                            <th>Pet</th>
+                            <th>Espécie</th>
+                            <th>Nível de Acesso</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+
+
+
+                        <!------------------------------------>
+                        <!-- 1° TUTOR FIXO CRIADO NO HTML -->
+                        <!------------------------------------>
+
+                        <tr style="cursor: pointer;">
+                            <td class="ps-4 fw-bold text-muted">1</td>
+                            <td class="fw-semibold text-dark">Usuário 1</td>
+                            <td>usuario1@email.com</td>
+                            <td>5514999999999</td>
+                            <td>🐶 Thor</td>
+                            <td>Cachorro</td>
+                            <td>
+                                    <span class="badge bg-danger">Administrador</span>
+                            </td>
+                            <td>
+                                <button type="button" class="btn btn-sm btn-outline-warning rounded-2" title="Editar">
+                                    <i class="bi bi-pencil-square"></i> Editar
+                                </button>
+
+                                <button type="button" class="btn btn-sm btn-outline-danger rounded-2" title="Excluir">
+                                    <i class="bi bi-trash"></i> Excluir
+                                </button>
+                            </td>
+                        </tr>
+
+
+
+                        <!------------------------------------>
+                        <!-- 2° TUTOR FIXO CRIADO NO HTML -->
+                        <!------------------------------------>
+
+                        <tr style="cursor: pointer;">
+                            <td class="ps-4 fw-bold text-muted">2</td>
+                            <td class="fw-semibold text-dark">Usuário 2</td>
+                            <td>usuario2@email.com</td>
+                            <td>5514000000000</td>
+                            <td>🐱 Mia</td>
+                            <td>Gato</td>
+                            <td>
+                                    <span class="badge bg-secondary">Usuário</span>
+                            </td>
+                            <td>
+                                <button type="button" class="btn btn-sm btn-outline-warning rounded-2" title="Editar">
+                                    <i class="bi bi-pencil-square"></i> Editar
+                                </button>
+
+                                <button type="button" class="btn btn-sm btn-outline-danger rounded-2" title="Excluir">
+                                    <i class="bi bi-trash"></i> Excluir
+                                </button>
+                            </td>
+                        </tr>
+                    
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+
+
+    
+{% endblock %}

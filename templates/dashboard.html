@@ -1,0 +1,112 @@
+{% extends 'layouts/base_menu.html'%}
+
+{% block titulo %}
+Dashboard - PetBox
+{% endblock %}
+
+
+{% block conteudo %}
+
+    <!-- Título do Painel -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+      <div>
+        <h2 class="fw-bold fs-3 text-dark mb-1">🐾 Painel de Controle</h2>
+        <p class="text-muted small m-0">Visão geral dos pets, tutores e agendamentos de banho, tosa e consultas.</p>
+      </div>
+      <a class="btn-accent text-decoration-none" href="{{ url_for('inserir_agendamento') }}"><i class="bi bi-plus-lg me-1"></i> Novo Agendamento</a>
+    </div>
+
+    <!-- Linha 1: Cards de KPI -->
+    <div class="row g-3 mb-4">
+
+      <div class="col-md-3">
+        <div class="kpi-card-dark">
+          <div class="kpi-title text-white-50">
+            Faturamento (Mês)
+            <i class="bi bi-currency-dollar text-white"></i>
+          </div>
+          <div class="kpi-value text-white">R$ 1.250</div>
+        </div>
+      </div>
+
+      <div class="col-md-3">
+        <div class="ui-card">
+          <div class="kpi-title">
+            Agendamentos Hoje
+            <i class="bi bi-calendar-heart icon-orange"></i>
+          </div>
+          <div class="kpi-value">6</div>
+        </div>
+      </div>
+
+      <div class="col-md-3">
+        <div class="ui-card">
+          <div class="kpi-title">
+            Pets Cadastrados
+            <i class="bi bi-heart-fill icon-orange"></i>
+          </div>
+          <div class="kpi-value">24</div>
+        </div>
+      </div>
+
+      <div class="col-md-3">
+        <div class="ui-card">
+          <div class="kpi-title">
+            Satisfação dos Tutores
+            <i class="bi bi-star-fill icon-orange"></i>
+          </div>
+          <div class="kpi-value">9,2</div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Linha 2: Gráfico e Donut -->
+    <div class="row g-3 mb-4">
+
+      <div class="col-lg-8">
+        <div class="ui-card">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <h5 class="fw-bold fs-6 m-0 text-dark">Atendimentos Mensais</h5>
+            <span class="badge bg-light text-dark border">2026</span>
+          </div>
+          <div style="height: 180px;" class="d-flex align-items-end justify-content-between pt-4 px-2 border-bottom">
+            <div class="bar-pet rounded-top" style="width: 7%; height: 40%;"></div>
+            <div class="bar-orange rounded-top" style="width: 7%; height: 65%;"></div>
+            <div class="bar-pet rounded-top" style="width: 7%; height: 80%;"></div>
+            <div class="bar-orange rounded-top" style="width: 7%; height: 50%;"></div>
+            <div class="bar-pet rounded-top" style="width: 7%; height: 90%;"></div>
+            <div class="bar-orange rounded-top" style="width: 7%; height: 70%;"></div>
+            <div class="bar-pet rounded-top" style="width: 7%; height: 100%;"></div>
+            <div class="bar-orange rounded-top" style="width: 7%; height: 60%;"></div>
+          </div>
+          <div class="d-flex justify-content-between text-muted small pt-2">
+            <span>JAN</span><span>FEV</span><span>MAR</span><span>ABR</span><span>MAI</span><span>JUN</span><span>JUL</span><span>AGO</span>
+          </div>
+          <div class="d-flex gap-3 text-muted small pt-2">
+            <span><i class="bi bi-circle-fill text-pet me-1"></i> Banho e Tosa</span>
+            <span><i class="bi bi-circle-fill icon-orange me-1"></i> Consultas</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-4">
+        <div class="ui-card text-center d-flex flex-column justify-content-between">
+          <h5 class="fw-bold fs-6 text-dark text-start mb-3">Tutores que Voltaram</h5>
+          <div class="my-auto py-2">
+            <div class="mx-auto rounded-circle d-flex align-items-center justify-content-center donut-pet" style="width: 100px; height: 100px;">
+              <span class="fs-4 fw-bold">68%</span>
+            </div>
+          </div>
+          <ul class="list-unstyled text-muted small text-start my-3">
+            <li class="mb-1"><i class="bi bi-circle-fill icon-orange me-2"></i> Tutores Recorrentes</li>
+            <li class="mb-1"><i class="bi bi-circle-fill text-pet me-2"></i> Novos Tutores</li>
+          </ul>
+          <a class="btn-accent w-100 text-decoration-none" href="{{ url_for('listar_usuarios') }}">Ver Relatório</a>
+        </div>
+      </div>
+
+    </div>
+
+    
+{% endblock %}

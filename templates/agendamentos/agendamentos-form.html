@@ -1,0 +1,85 @@
+{% extends 'layouts/base_menu.html'%}
+
+{% block titulo %}
+Novo Agendamento
+{% endblock %}
+
+
+{% block conteudo %}
+    <!------------------------------------>
+    <!--      CONTEÚDO PRINCIPAL        -->
+    <!------------------------------------>
+
+    <div class="container my-5 main-container">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h3 class="fw-bold text-dark m-0"><i class="bi bi-calendar-heart text-pet me-2"></i>Cadastro de Agendamentos</h3>
+            <a href="{{ url_for('dashboard') }}" class="btn btn-link text-decoration-none text-muted"><i class="bi bi-arrow-left me-1"></i> Voltar para o início</a>
+        </div>
+
+        <div class="card-form">
+            <form action="{{ url_for('inserir_agendamento') }}" method="POST">
+                <input type="hidden" name="csrf_token" value="{{csrf_token()}}">
+
+
+                <!------------------------------------>
+                <!--     INFO DO AGENDAMENTO        -->
+                <!------------------------------------>
+
+                <div class="section-title">
+                    🐾 Informações sobre o Agendamento
+                </div>
+
+                <div class="row g-3 mb-4">
+
+                    <!-- NOME DO PET -->
+                    <div class="col-md-6">
+                        <div class="form-floating">
+                            <input type="text" class="form-control" id="nome_pet" name="nome_pet" placeholder="Nome do Pet" required>
+                            <label for="nome_pet"><i class="bi bi-heart me-1"></i> Nome do Pet</label>
+                        </div>
+                    </div>
+
+                    <!-- NOME DO TUTOR -->
+                    <div class="col-md-6">
+                        <div class="form-floating">
+                            <input type="text" class="form-control" id="nome_tutor" name="nome_tutor" placeholder="Nome do Tutor" required>
+                            <label for="nome_tutor"><i class="bi bi-person me-1"></i> Nome do Tutor</label>
+                        </div>
+                    </div>
+
+                    <!-- DATA -->
+                    <div class="col-md-6">
+                        <div class="form-floating">
+                            <input type="date" class="form-control" id="data" name="data" placeholder="Data">
+                            <label for="data"><i class="bi bi-calendar-event me-1"></i> Data do Atendimento</label>
+                        </div>
+                    </div>
+
+                    <!-- VALOR -->
+                    <div class="col-md-6">
+                        <div class="form-floating">
+                            <input type="text" class="form-control" id="valor" name="valor" placeholder="R$ 0,00">
+                            <label for="valor"><i class="bi bi-cash-coin me-1"></i> Valor</label>
+                        </div>
+                    </div>
+                </div>
+
+
+                <!------------------------------------>
+                <!--           BOTÕES               -->
+                <!------------------------------------>
+
+                <div class="d-flex justify-content-end gap-2 mt-4 pt-3 border-top">
+                    <button type="reset" class="btn btn-clear">
+                        <i class="bi bi-eraser me-1"></i> Limpar
+                    </button>
+                    <button type="submit" class="btn btn-save">
+                        <i class="bi bi-check-lg me-1"></i> Salvar Agendamento
+                    </button>
+                </div>
+
+            </form>
+        </div>
+    </div>
+
+{% endblock %}

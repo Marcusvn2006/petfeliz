@@ -1,0 +1,309 @@
+/* =========================================
+   PetBox - Tema Pet
+   (mesmas classes do layout anterior)
+   ========================================= */
+
+:root {
+  --header-bg: #134e4a;        /* verde-petróleo escuro */
+  --header-bg-2: #0f766e;
+  --body-bg: #f7f3ee;          /* bege claro */
+  --card-bg: #ffffff;
+  --accent-orange: #f97316;    /* laranja "brinquedo" */
+  --accent-orange-dark: #ea580c;
+  --accent-pet: #0d9488;       /* verde-água principal */
+  --accent-pet-dark: #0f766e;
+  --accent-blue: #0d9488;      /* mantido p/ compatibilidade */
+  --text-dark: #3f3a36;
+  --text-muted: #7c7069;
+}
+
+/* Estilos Gerais */
+body {
+  background-color: var(--body-bg);
+  background-image: radial-gradient(rgba(13, 148, 136, 0.06) 1.5px, transparent 1.5px);
+  background-size: 22px 22px;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  margin: 0;
+}
+
+/* Header e Footer */
+.bg-header {
+  background: linear-gradient(135deg, var(--header-bg) 0%, var(--header-bg-2) 100%);
+}
+
+.brand-paw {
+  font-size: 1.8rem;
+  line-height: 1;
+}
+
+.navbar .dropdown-item:active {
+  background-color: var(--accent-pet);
+}
+
+/* Utilitários do tema */
+.text-pet { color: var(--accent-pet) !important; }
+.bg-pet   { background-color: var(--accent-pet) !important; }
+.icon-orange { color: var(--accent-orange); }
+
+.btn-pet {
+  background-color: var(--accent-orange);
+  color: #fff;
+  border: none;
+  border-radius: 999px;
+}
+.btn-pet:hover {
+  background-color: var(--accent-orange-dark);
+  color: #fff;
+}
+
+/* Container Principal */
+.main-container {
+  flex: 1;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2.5rem 1rem;
+}
+
+/* Card Principal */
+.card-form {
+  background-color: var(--card-bg);
+  border: none;
+  border-top: 5px solid var(--accent-pet);
+  border-radius: 18px;
+  box-shadow: 0 10px 25px rgba(19, 78, 74, 0.08);
+  padding: 35px;
+}
+
+/* Títulos de Seção */
+.section-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--text-dark);
+  border-bottom: 2px dashed #e7ddd3;
+  padding-bottom: 8px;
+  margin-bottom: 20px;
+}
+
+/* Inputs Flutuantes */
+.form-floating > label {
+  color: var(--text-muted);
+}
+
+.form-floating > .form-control:focus ~ label,
+.form-floating > .form-control:not(:placeholder-shown) ~ label,
+.form-floating > .form-select ~ label {
+  color: var(--accent-pet);
+  font-weight: 600;
+}
+
+.form-control, .form-select {
+  border-radius: 12px;
+  border: 1px solid #e2d8ce;
+}
+
+.form-control:focus, .form-select:focus {
+  border-color: var(--accent-pet);
+  box-shadow: 0 0 0 0.25rem rgba(13, 148, 136, 0.15);
+}
+
+/* Botões */
+.btn-save {
+  background-color: var(--accent-pet);
+  color: #ffffff;
+  font-weight: 600;
+  padding: 10px 28px;
+  border-radius: 999px;
+  border: none;
+  transition: all 0.2s;
+}
+
+.btn-save:hover {
+  background-color: var(--accent-pet-dark);
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.btn-clear {
+  background-color: #f5efe8;
+  color: var(--text-dark);
+  font-weight: 600;
+  padding: 10px 24px;
+  border-radius: 999px;
+  border: 1px solid #e2d8ce;
+  transition: all 0.2s;
+}
+
+.btn-clear:hover {
+  background-color: #ebe2d8;
+  color: var(--text-dark);
+}
+
+.btn-accent {
+  display: inline-block;
+  background-color: var(--accent-orange);
+  color: #ffffff;
+  border: none;
+  font-weight: 600;
+  border-radius: 999px;
+  padding: 0.45rem 1.1rem;
+  font-size: 0.85rem;
+  transition: background-color 0.2s;
+}
+
+.btn-accent:hover {
+  background-color: var(--accent-orange-dark);
+  color: #ffffff;
+}
+
+/* Hero Section */
+.hero-section {
+  background: linear-gradient(135deg, var(--header-bg) 0%, var(--header-bg-2) 100%);
+  color: #ffffff;
+  padding: 80px 0;
+}
+
+/* Cards de Pets (antigo movie-card) */
+.movie-card, .pet-card {
+  border: none;
+  border-radius: 18px;
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  background-color: #ffffff;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.movie-card:hover, .pet-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+}
+
+.movie-img, .pet-img {
+  height: 280px;
+  object-fit: cover;
+  width: 100%;
+}
+
+.badge-category {
+  background-color: var(--accent-pet);
+  font-size: 0.8rem;
+  padding: 6px 12px;
+  border-radius: 20px;
+}
+
+/* Login */
+.login-card {
+  max-width: 420px;
+  margin: 0 auto;
+}
+
+/* Navbar alternativa */
+.top-navbar {
+  background-color: var(--header-bg);
+  color: #ffffff;
+  padding: 1rem 0;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.user-avatar-sm {
+  width: 36px;
+  height: 36px;
+  background-color: var(--header-bg-2);
+  border: 2px solid var(--accent-orange);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+}
+
+/* Avatar de pet (emoji) */
+.pet-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: #fff1e6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+}
+
+/* Cards do Dashboard */
+.ui-card {
+  background: var(--card-bg);
+  border-radius: 18px;
+  border: none;
+  box-shadow: 0 6px 18px rgba(19, 78, 74, 0.06);
+  padding: 1.25rem;
+  height: 100%;
+  transition: transform 0.2s ease;
+}
+
+.ui-card:hover {
+  transform: translateY(-3px);
+}
+
+.kpi-card-dark {
+  background: linear-gradient(135deg, var(--header-bg) 0%, var(--header-bg-2) 100%);
+  color: #ffffff;
+  border-radius: 18px;
+  padding: 1.25rem;
+  box-shadow: 0 6px 18px rgba(19, 78, 74, 0.2);
+  height: 100%;
+}
+
+.kpi-title {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-bottom: 0.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.kpi-value {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--text-dark);
+}
+
+/* Gráfico */
+.bar-pet    { background-color: var(--accent-pet); }
+.bar-orange { background-color: var(--accent-orange); }
+
+.donut-pet {
+  border: 8px solid var(--accent-orange);
+  border-top-color: var(--accent-pet);
+  border-right-color: var(--accent-pet);
+}
+
+/* Tabelas */
+.table th {
+  color: var(--text-muted);
+  font-weight: 600;
+  font-size: 0.85rem;
+  border-bottom: 2px solid #f1ebe4;
+}
+
+.table td {
+  color: var(--text-dark);
+  font-size: 0.9rem;
+  vertical-align: middle;
+}
+
+.table-light {
+  --bs-table-bg: #fbf8f4;
+}
+
+.badge-digital {
+  background-color: #ecfdf5;
+  color: var(--accent-pet-dark);
+  border: 1px solid #99f6e4;
+  font-size: 0.75rem;
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+}
